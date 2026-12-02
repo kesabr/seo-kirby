@@ -4,7 +4,28 @@ use Kirby\Cms\App as Kirby;
 use Kirby\Cms\Response;
 use Kirby\Filesystem\F;
 
+require_once __DIR__ . '/functions/render-title-template.php';
+
 Kirby::plugin('kesabr/kb-seo-kirby', [
+  // The SERP preview in the Panel (johannschopplich/kirby-serp-preview) shows
+  // titles as the page head outputs them: its title formatter fills in the
+  // {{ … }} placeholders with the same function as snippets/head.php. It is
+  // that plugin's option, so it is set once all plugins are loaded — as a
+  // default: a formatter in the project's config.php wins.
+  'hooks' => [
+    'system.loadPlugins:after' => function () {
+      kirby()->extend([
+        'options' => [
+          'johannschopplich.serp-preview' => [
+            'formatters' => [
+              'title' => fn (string $value, $page) => renderTitleTemplate($value, site(), $page),
+            ],
+          ],
+        ],
+      ]);
+    },
+  ],
+
   // Make plugin snippets available as snippet('seo/head')
   'snippets' => [
     'seo/head' => __DIR__ . '/snippets/head.php',

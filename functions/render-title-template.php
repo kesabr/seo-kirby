@@ -4,7 +4,7 @@ function renderTitleTemplate(string $tpl, $site, $page): string
 {
 
     $map = [
-        'title'       => $site?->title()->value(), // default: page title
+        'title'       => $site?->title()->value(), // the site title, as {{ site.title }}
         'site.title'  => $site?->title()->value(),
         'page.title'  => $page?->title()->value(),
         'site.url'    => $site?->url(),

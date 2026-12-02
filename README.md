@@ -73,11 +73,23 @@ In the **Site** SEO tab, editors can set a title template, e.g.:
 ```
 
 Supported (case/space‑insensitive):
-- `{{ title }}` (page title by default)
+- `{{ title }}` (the site title, same as `{{ site.title }}`)
 - `{{ page.title }}`
 - `{{ site.title }}`
 
 Unknown tokens are left as‑is.
+
+The SERP preview in the Panel shows the same: the plugin registers a title formatter for kirby-serp-preview that fills in the placeholders, and a page without its own SEO title previews the Site's title template. To format titles differently, set your own in `site/config/config.php` — it replaces the plugin's:
+
+```php
+return [
+  'johannschopplich.serp-preview' => [
+    'formatters' => [
+      'title' => fn (string $value, Kirby\Cms\Page $page) => $value,
+    ],
+  ],
+];
+```
 
 ## Sitemap & robots.txt
 

@@ -1,3 +1,8 @@
+# SERP preview (johannschopplich/kirby-serp-preview). A page without its own
+# SEO title previews the site's title template, as snippets/head.php outputs
+# it. The placeholders in a title ({{ title }}, {{ page.title }} …) are
+# filled in by the title formatter this plugin registers (index.php).
 type: serp-preview
 titleContentKey: seoTitle
 descriptionContentKey: seoDescription
+defaultTitle: "{{ site.seoTitle.value }}"
