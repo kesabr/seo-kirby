@@ -9,11 +9,7 @@ Simplest yet flexible way of adding SEO tabs to **Kirby CMS**.
 
 ## Requirements
 
-This plugin requires [kirby-serp-preview](https://github.com/johannschopplich/kirby-serp-preview) for the SERP preview section in the panel sidebar. Install it via Composer:
-
-```bash
-composer require johannschopplich/kirby-serp-preview
-```
+The SERP preview section in the Panel sidebar comes from [kirby-serp-preview](https://github.com/johannschopplich/kirby-serp-preview). Composer installs it along with this plugin. Without Composer, install it yourself — otherwise the sidebar shows "Invalid section type" where the preview would be; everything else works.
 
 ## Installation
 
