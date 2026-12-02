@@ -17,7 +17,7 @@ fields:
     placeholder: "{{ site.seoTitle }}"
     help: |
       Ein Template, das für alle Seitentitel verwendet werden soll.
-      &#123;&#123; title &#125;&#125; wird durch den Titel der Seite ersetzt.
+      &#123;&#123; page.title &#125;&#125; wird durch den Titel der Seite ersetzt, &#123;&#123; site.title &#125;&#125; und &#123;&#123; title &#125;&#125; durch den Titel der Website.
 
   seoDescription:
     label: 

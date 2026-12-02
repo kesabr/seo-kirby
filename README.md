@@ -17,15 +17,19 @@ composer require johannschopplich/kirby-serp-preview
 
 ## Installation
 
-Clone into your project’s plugins folder:
+Via Composer:
 
 ```bash
-git clone https://github.com/kesabr/seo-kirby.git site/plugins/kb-seo-kirby
+composer require kesabr/seo-kirby
 ```
 
-(or copy the folder manually to `site/plugins/kb-seo-kirby`)
+It is installed to `site/plugins/seo-kirby`. Without Composer, clone or copy the repository into a folder of your plugins folder instead:
 
-> Requires Kirby 5 (PHP 8.2+). After installation, hard‑reload the Panel; if tabs don’t show, clear `site/cache/*` and `media/*`.
+```bash
+git clone https://github.com/kesabr/seo-kirby.git site/plugins/seo-kirby
+```
+
+> Requires Kirby 5 (PHP 8.2+). After installation, hard‑reload the Panel; if tabs don’t show, clear Kirby’s cache and media folders.
 
 ## Add the SEO tabs
 
